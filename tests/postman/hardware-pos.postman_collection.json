@@ -1,0 +1,68 @@
+{
+  "info": {
+    "name": "Hardware POS API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "appPin", "value": "1234" }
+  ],
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pin\": \"{{appPin}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Invalid Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pin\": \"9999\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Session",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/session"
+      }
+    },
+    {
+      "name": "Reports - Sales",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports?kind=sales"
+      }
+    },
+    {
+      "name": "Create Sync Idempotency Check",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/sync",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sales\": [],\n  \"purchases\": []\n}"
+        }
+      }
+    }
+  ]
+}
